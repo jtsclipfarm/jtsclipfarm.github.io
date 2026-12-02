@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For creators · Clip Farm</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="How Clip Farm credits streamers, and how to have your clips removed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Clip Farm home">
+    <img src="logo.png" alt="" width="36" height="36">
+    <span>Clip Farm</span></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="creators.html" aria-current=page>For creators</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">For streamers and creators</span>
+  <h1>Your moments, always credited to you.</h1>
+  <p class="lead">If Clip Farm has clipped your stream, here's how you're credited, and how to have your clips taken down if you'd rather they weren't shared.</p>
+</section>
+
+<section class="doc">
+  <h2>How you're credited</h2>
+  <ul>
+    <li>Your name and channel (for example <code>twitch.tv/yourname</code>) are shown on screen for the whole clip.</li>
+    <li>The caption tags your account on that platform, where we know it, and says the clip comes from your live stream with a link to your channel.</li>
+    <li>On YouTube, the title also ends with your handle.</li>
+    <li>Only public broadcasts and public clips are used. Nothing behind a subscription or paywall is ever clipped.</li>
+  </ul>
+</section>
+
+<section class="doc" id="removal">
+  <h2>Removing your clips</h2>
+  <p>Email <span class="contact"><span class="em">jtsclipfarm@gmail.com</span><button type="button" data-copy>Copy</button></span> from an address linked to your channel, or include a link to your channel, and say whether you want:</p>
+  <ul>
+    <li><strong>specific clips removed</strong> (send the links), or</li>
+    <li><strong>all clips removed and your channel never clipped again</strong>.</li>
+  </ul>
+  <p>We remove the clips within 48 hours of your email and reply to confirm. If you ask us to stop clipping your channel, it's taken off the list straight away.</p>
+</section>
+
+<section class="doc">
+  <h2>Using a different username somewhere?</h2>
+  <p>If your Instagram, YouTube or TikTok username is different from your stream name, email us and we'll tag the right account from then on.</p>
+</section>
+
+<footer><span>© 2026 Clip Farm</span><a href="how-it-works.html">How it works</a><a href="creators.html">For creators</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#data-deletion">Data deletion</a></footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const el = b.parentElement.querySelector(".em"), t = el.textContent;
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try { navigator.clipboard.writeText(t).then(done, sel); } catch (e) { sel(); }
+}));
+</script>
+</body></html>

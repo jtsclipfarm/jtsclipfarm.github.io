@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · Clip Farm</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Common questions about Clip Farm, TikTok posting, data and creator credit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Clip Farm home">
+    <img src="logo.png" alt="" width="36" height="36">
+    <span>Clip Farm</span></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="creators.html">For creators</a><a href="faq.html" aria-current=page>FAQ</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">FAQ</span>
+  <h1>Common questions</h1>
+</section>
+<section class="doc" style="border-top:0;margin-top:0;padding-top:0"><details><summary>What is Clip Farm?</summary><p>A desktop app for Mac that finds highlight moments in Twitch and Kick streams and turns them into vertical clips for YouTube Shorts, Instagram Reels and TikTok. It runs on the owner's computer and is controlled from a dashboard in the browser.</p></details><details><summary>Who runs it?</summary><p>Clip Farm is made and run by an independent developer. It powers the StreamCrumblr clip channels. It has no public sign-up.</p></details><details><summary>Does Clip Farm post to TikTok on its own?</summary><p>No. Clips are sent to the TikTok drafts inbox, where the account owner finishes and posts them in the TikTok app, or they wait on the dashboard's TikTok tab until the owner chooses who can view each one and presses Post.</p></details><details><summary>What does Clip Farm access on my TikTok account?</summary><p>Only what's needed to share clips: your display name and avatar (to show which account is connected), and permission to upload videos as drafts or post them when you press Post. It doesn't read your messages, followers or other videos.</p></details><details><summary>Where are my videos and logins stored?</summary><p>On the Mac where Clip Farm runs. Videos aren't uploaded to any Clip Farm server, because there isn't one. Videos go straight from your Mac to YouTube, Instagram or TikTok.</p></details><details><summary>How do I disconnect an account?</summary><p>Remove Clip Farm from your account's app permissions on Google, Instagram or TikTok. Uploads stop immediately. Details are in the <a href="privacy.html#revoking">Privacy Policy</a>.</p></details><details><summary>I'm a streamer and want my clips taken down.</summary><p>Email jtsclipfarm@gmail.com and they'll be removed within 48 hours. See <a href="creators.html#removal">For creators</a>.</p></details><details><summary>How do I ask for my data to be deleted?</summary><p>See <a href="privacy.html#data-deletion">Data deletion</a>. Requests are confirmed within 7 days.</p></details></section>
+
+<footer><span>© 2026 Clip Farm</span><a href="how-it-works.html">How it works</a><a href="creators.html">For creators</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#data-deletion">Data deletion</a></footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const el = b.parentElement.querySelector(".em"), t = el.textContent;
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try { navigator.clipboard.writeText(t).then(done, sel); } catch (e) { sel(); }
+}));
+</script>
+</body></html>

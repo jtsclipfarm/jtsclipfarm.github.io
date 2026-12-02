@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · Clip Farm</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Step by step: how Clip Farm finds highlight moments, edits them into vertical clips and shares them to YouTube, Instagram and TikTok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Clip Farm home">
+    <img src="logo.png" alt="" width="36" height="36">
+    <span>Clip Farm</span></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how-it-works.html" aria-current=page>How it works</a><a href="creators.html">For creators</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">How it works</span>
+  <h1>From a live moment to a finished clip.</h1>
+  <p class="lead">Clip Farm is a desktop app for Mac. It runs in the background, and you control it from a dashboard in your browser. Here is what happens to every clip.</p>
+</section>
+
+<section class="doc">
+  <h2>1. Find the moment</h2>
+  <p>Add the Twitch and Kick channels you want to follow. When a channel goes live, Clip Farm keeps the last few minutes of the stream in a rolling buffer and measures how fast chat is moving and how loud the audio is. When both jump well above normal for that streamer, it cuts a clip around that moment.</p>
+  <p>For streams that have already ended, it downloads only the audio and the chat replay, scores every second, and then downloads just the short sections around the top moments, never the whole broadcast.</p>
+  <p>You can also drop in any long video of your own and Clip Farm will find the highlights in it.</p>
+</section>
+
+<section class="doc">
+  <h2>2. Edit it for phones</h2>
+  <p>Each moment is rendered as a 9:16 vertical video: the original picture centred over a blurred fill, a short headline, word-by-word captions, and the streamer's name and channel shown on screen for the whole clip.</p>
+  <figure class="shot"><img src="img/pipeline.jpg" alt="The Clip Lab tab showing clips moving through rendering, ready, posting and posted" width="1600" height="1000" loading="lazy"><figcaption>Clip Lab: every clip moves from found to rendered to posted. Sample data.</figcaption></figure>
+</section>
+
+<section class="doc">
+  <h2>3. Share it</h2>
+  <p>Finished clips are shared to the accounts you have connected:</p>
+  <ul>
+    <li><strong>YouTube Shorts</strong>, through the YouTube Data API, with the creator credited in the title and description.</li>
+    <li><strong>Instagram Reels</strong>, through the Instagram Graph API, with the creator tagged in the caption.</li>
+    <li><strong>TikTok</strong>, through TikTok's Content Posting API. Clips are sent to your TikTok drafts so you can finish them in the TikTok app, or they wait on the TikTok tab until you review and post each one. See <a href="index.html#tiktok">How Clip Farm works with TikTok</a>.</li>
+  </ul>
+  <p>Posts are spaced out over the day and kept within each platform's limits. If a platform has a problem, Clip Farm waits and tries again later instead of retrying straight away.</p>
+  <figure class="shot"><img src="img/dist.jpg" alt="The Uploads tab showing where each clip was posted on YouTube, Instagram and TikTok" width="1600" height="1000" loading="lazy"><figcaption>Uploads: where each clip went, with a retry button for anything that failed. Sample data.</figcaption></figure>
+</section>
+
+<section class="doc">
+  <h2>4. Clean up</h2>
+  <p>Once a clip has been shared everywhere it's going, Clip Farm deletes the video file from your Mac. Clips that can't be posted in time expire and are deleted too. Clips of your own stream are the exception: they're kept in a folder on your Mac as your archive.</p>
+</section>
+
+<section class="doc">
+  <h2>Clipping your own stream</h2>
+  <p>Tell Clip Farm your own Twitch channel. When you go live, it shows a pop-up on your Mac and a banner in the dashboard asking whether to start clipping. Nothing is recorded until you say yes. Then it makes a clip from the best moment every ten minutes, plus extra clips when chat spikes, and puts your clips ahead of everyone else's.</p>
+</section>
+
+<footer><span>© 2026 Clip Farm</span><a href="how-it-works.html">How it works</a><a href="creators.html">For creators</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#data-deletion">Data deletion</a></footer>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const el = b.parentElement.querySelector(".em"), t = el.textContent;
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try { navigator.clipboard.writeText(t).then(done, sel); } catch (e) { sel(); }
+}));
+</script>
+</body></html>
